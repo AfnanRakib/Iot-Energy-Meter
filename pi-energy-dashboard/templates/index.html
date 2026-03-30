@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pi Electricity Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>⚡ Electricity Dashboard</h1>
+      <p class="subtitle">Meter profile view with full per-meter and combined analytics</p>
+
+      <section class="panel meter-panel">
+        <h2>Meter Profile</h2>
+        <div class="meter-controls">
+          <label for="meterSelect">Select meter:</label>
+          <select id="meterSelect">
+            <option value="combined" selected>Total (Meter 1 + Meter 2)</option>
+            <option value="meter1">Meter 1</option>
+            <option value="meter2">Meter 2</option>
+          </select>
+        </div>
+        <div class="profile-grid">
+          <p><strong>Active Profile:</strong> <span id="profileMeter">Total (Meter 1 + Meter 2)</span></p>
+          <p><strong>Last Update:</strong> <span id="profileLastUpdate">N/A</span></p>
+          <p><strong>Rate:</strong> <span id="profileRate">0.00 INR / kWh</span></p>
+        </div>
+      </section>
+
+      <section class="panel conversion-panel">
+        <h2>Display Units</h2>
+        <div class="conversion-controls">
+          <label for="currentUnit">Current</label>
+          <select id="currentUnit">
+            <option value="mA" selected>mA</option>
+            <option value="A">A</option>
+          </select>
+
+          <label for="powerUnit">Power</label>
+          <select id="powerUnit">
+            <option value="W" selected>W</option>
+            <option value="kW">kW</option>
+          </select>
+
+          <label for="energyUnit">Energy</label>
+          <select id="energyUnit">
+            <option value="kWh" selected>kWh</option>
+            <option value="Wh">Wh</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="cards">
+        <article class="card"><h2 id="currentLabel">Current (mA)</h2><p id="currentReading">0.00 mA</p></article>
+        <article class="card"><h2>Voltage (V)</h2><p id="currentVoltage">0.00 V</p></article>
+        <article class="card"><h2 id="powerLabel">Power (W)</h2><p id="powerWatts">0.00 W</p></article>
+        <article class="card"><h2 id="totalEnergyLabel">Total Units (kWh)</h2><p id="totalUnits">0.0000 kWh</p></article>
+        <article class="card"><h2>Total Bill</h2><p id="totalBillAmount">0.00</p></article>
+        <article class="card"><h2>Pending</h2><p id="pendingAmount">0.00</p></article>
+      </section>
+
+      <section class="panel">
+        <h2>Usage Filters & Period Data</h2>
+        <div class="filters">
+          <button data-type="24h" class="active">Last 24h</button>
+          <button data-type="7d">Last 7 days</button>
+          <button data-type="30d">Last 30 days</button>
+        </div>
+        <p id="filteredUsage">Usage: 0.0000 kWh</p>
+        <p id="filteredCost">Cost: 0.00</p>
+
+        <div class="period-grid">
+          <p><strong>24h Usage:</strong> <span id="usage24h">0.0000 kWh</span></p>
+          <p><strong>7d Usage:</strong> <span id="usage7d">0.0000 kWh</span></p>
+          <p><strong>30d Usage:</strong> <span id="usage30d">0.0000 kWh</span></p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Last Payment</h2>
+        <p id="lastPaymentAmount">Amount: 0.00</p>
+        <p id="lastPaymentUnits">At units: 0.0000 kWh</p>
+        <p id="lastPaymentTime">Date: N/A</p>
+      </section>
+
+      <section class="panel">
+        <h2>⛓️ Generate Bill (Blockchain)</h2>
+        <p style="font-size: 0.9em; color: #999;">Record bill on Ethereum Sepolia Testnet</p>
+        <div class="blockchain-controls">
+          <select id="billPeriod" style="padding: 8px 12px; border: 1px solid #333; background: #1a222e; color: #fff; border-radius: 4px;">
+            <option value="24h">Last 24 Hours</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+          </select>
+          <button id="generateBillBtn" class="blockchain-btn" onclick="generateBlockchainBill()">Generate Bill</button>
+        </div>
+        <p id="selectedMeterInfo" style="font-size: 0.85em; color: #94a3b8; margin-top: 8px;">Using: Total (Meter 1 + Meter 2)</p>
+        <p id="blockchainStatus" class="status-message" style="margin-top: 12px; display: none;"></p>
+        <p id="blockchainTxHash" style="font-size: 0.8em; color: #60a5fa; word-break: break-all; margin-top: 8px; display: none;"></p>
+      </section>
+
+      <p id="statusMessage" class="status-message"></p>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+# Local environment files (NEVER commit these!)
+.env.local
+.env
+TEST_WALLET.json
+*.pyc
+__pycache__/
+.venv/
+*.log
+.DS_Store
+
+# Firebase credentials
+serviceAccountKey.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Build artifacts
+dist/
+build/
+*.egg-info/

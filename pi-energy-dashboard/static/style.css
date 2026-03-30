@@ -1,0 +1,185 @@
+:root {
+  color-scheme: light dark;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  margin-top: 0;
+  opacity: 0.85;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+.card,
+.panel {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.card h2,
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.card p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.meter-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.profile-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 12px;
+}
+
+.profile-grid p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.conversion-controls {
+  display: grid;
+  grid-template-columns: auto minmax(90px, 120px) auto minmax(90px, 120px) auto minmax(90px, 120px);
+  gap: 10px;
+  align-items: center;
+}
+
+.conversion-controls label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.conversion-controls select {
+  background: #1a222e;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.period-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 12px;
+}
+
+.period-grid p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.meter-controls select {
+  min-width: 230px;
+  background: #1a222e;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+button {
+  background: #2563eb;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button.active {
+  background: #0ea5e9;
+}
+
+.status-message {
+  min-height: 1.2rem;
+  margin: 12px 0 0;
+  color: #fda4af;
+}
+
+@media (max-width: 760px) {
+  .conversion-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.blockchain-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.blockchain-controls select {
+  flex: 1;
+  min-width: 150px;
+}
+
+.blockchain-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 10px 16px;
+  font-weight: bold;
+  transition: opacity 0.3s;
+}
+
+.blockchain-btn:hover {
+  opacity: 0.9;
+}
+
+.blockchain-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.blockchain-btn.loading {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
